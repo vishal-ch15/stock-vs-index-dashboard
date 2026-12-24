@@ -177,7 +177,18 @@ def resample_prices(prices, freq= "Daily"):
 
     return resampled
 
-
+def compare_all_stks_met(returns,stocks,rf=0.07,periods = 252):
+    results = {}
+    for s in stocks + ["Index"]:
+        results[s]={
+        "Annual Return" : calc_ann_ret(returns[s],periods),
+        "Annual Volatility" : calc_ann_vol (returns[s],periods),
+        "Beta"              : calc_beta (returns[s],returns["Index"]),
+        "Alpha"             : calc_alpha (returns[s],returns["Index"],rf,periods),
+        "Sharpe"            : calc_sharpe (returns[s],rf,periods),
+        "Max drawdown"      : calc_max_dd(returns[s])
+    }
+    return pd.DataFrame(results)
 
 
 

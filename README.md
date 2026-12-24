@@ -25,6 +25,10 @@ Add your own images to a `screenshots/` folder and link them here.
 ```
 Cards = "Screenshots\Cards.png"
 Overview = "Screenshots\Overview.png"
+Multiple Stocks Daily = "Screenshots\Multi_daily.png"
+Multiple Stocks Montly = "Screenshots\Multi_montly.png"
+Multiple Stocks Correlation Heatmap = "Screenshots\Multi_corr_hm.png"
+Growth of multiple stocks = "Screenshots\Multi_growthgit status.png"
 ```
 
 ## Sample results (Laurus Labs vs Nifty 50, daily data, risk-free rate 7%)
@@ -51,6 +55,32 @@ Key observations:
 - Only about 14% of Laurus's daily movement is explained by Nifty (R-squared 0.14), so beta says little about its day-to-day behaviour.
 - Rolling 60-day beta ranged from about -0.12 to 2.21, so the single 5-year beta hides large changes over time.
 - Both series have fat tails (positive excess kurtosis), so standard deviation understates extreme-day risk.
+
+## Multi-stock comparison
+
+Compare several stocks with one index at the same time. Pick the index sheet and any number of stock sheets in the sidebar (run `streamlit run app_multi.py`).
+
+Sample results (Daily, rf 7%, Dec 2021 to Dec 2026):
+
+| Metric | Laurus Labs | Sun Pharma | Cipla | Nifty 50 |
+|---|---|---|---|---|
+| Annual return | 41.4% | 21.8% | 11.4% | 8.7% |
+| Annual volatility | 32.7% | 19.9% | 22.4% | 13.9% |
+| Beta | 0.88 | 0.55 | 0.45 | 1.00 |
+| Alpha | 32.9% | 13.8% | 3.6% | 0 |
+| Sharpe | 1.05 | 0.74 | 0.20 | 0.12 |
+| Max drawdown | -52.6% | -19.8% | -29.0% | -16.5% |
+
+Charts: growth of Rs 1, correlation heatmap, risk vs return.
+
+Findings:
+- Sun Pharma earned about half of Laurus's return with about 40% less volatility and a much shallower drawdown (-19.8% against -52.6%).
+- Cipla took more risk than Sun but earned about half the return, so its Sharpe ratio is only slightly above the index.
+- Pairwise correlations between the three pharma stocks and Nifty are all between 0.28 and 0.39, so company-specific news drives most daily movement.
+- Beta depends on frequency: Sun's beta is 0.55 on daily data and 0.81 on monthly data. Daily returns of a stock and the index can react to the same news on different days. Monthly beta uses only about 60 points, so it is noisier.
+- Max drawdown is smaller on monthly data because the deepest day within a month is not seen.
+
+Limitations: three stocks from one sector, one five-year window, and an inner join keeps only dates present in every sheet.
 
 ## Formulas
 

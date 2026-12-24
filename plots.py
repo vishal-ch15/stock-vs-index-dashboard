@@ -84,6 +84,47 @@ def plot_dd(stock_ret,index_ret):
      ax.legend()
      return fig
 
+def plot_growth_many (stocks,returns):
+     growth = (1 + returns).cumprod()
+     print('stocks received:', stocks)
+     print('columns:', growth.columns.tolist())
+     fig , ax = plt.subplots(figsize = (10,5))
+     for s in stocks :
+          print('drawing:', s)
+          ax.plot(growth.index , growth[s],label = s)
+     ax.plot(growth.index,growth["Index"],label = ["Index"],color = "black",linestyle = "--")
+     ax.set_title ("Cummlative Returns")
+     ax.set_xlabel("Date")
+     ax.set_ylabel("Growth of Rupees 1")
+     ax.legend ()
+     return fig
+def corr_heatmap(returns):
+     corr = returns.corr()
+     fig, ax = plt.subplots(figsize=(7, 6))
+     img = ax.imshow(corr.values,cmap= "RdYlGn", vmin=-1,vmax=1)
+     for i in range(len(corr)):
+          for j in range(len(corr.columns)):
+               ax.text(j, i, f'{corr.values[i, j]:.2f}', ha='center', va='center')
+     ax.set_title("Correlation Heatmap")
+     ax.set_xticks(range(len(corr.columns)))
+     ax.set_xticklabels(corr.columns,rotation=45, ha='right')
+     ax.set_yticks(range(len(corr.index)))
+     ax.set_yticklabels(corr.index)
+     fig.colorbar(img)
+     return fig
+
+def plot_risk_n_return(table):
+     fig , ax = plt.subplots(figsize=(8,6))
+     for s in table.columns:
+          x = table.loc["Annual Volatility",s]
+          y = table.loc["Annual Return",s]
+          ax.scatter (x,y,s = 80)
+          ax.annotate(s, (x, y), textcoords='offset points', xytext=(6, 6))
+     ax.set_xlabel('Annual volatility (risk)')
+     ax.set_ylabel('Annual return')
+     ax.legend ()
+     return fig
+
 if __name__ == "__main__":
     wb = pd.ExcelFile(File_path)
     stock_df = load_prices(wb,"Laurus_labs","stock_price")

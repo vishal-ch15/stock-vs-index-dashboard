@@ -4,6 +4,7 @@ wb = pd.ExcelFile(File_path)
 
 
 
+
 df = pd.read_excel (wb, sheet_name= "Laurus_labs")
 n50 = pd.read_excel (wb, sheet_name= "nifty_50")
 
@@ -184,13 +185,25 @@ def merge_stock_index(stock_df, nifty_df):
     combined = pd.concat([stock_df, nifty_df], axis=1, join="inner")
     return combined
 
+#Take multiple stock sheet rename it and join into one table
+def load_many(wb, stock_sheets, index_sheet):
+    box = []                           
+    for name in stock_sheets:         
+        one_table = load_prices(wb,name,name)             
+        box.append(one_table)          
+    index_table = load_prices(wb,index_sheet,"Index")                
+    box.append(index_table)            
+    print('tables in box:', len(box))  
+    many = pd.concat(box, axis=1, join='inner')
+    return many
+
 
 if __name__ == "__main__":
     wb = pd.ExcelFile(File_path)
     stock_df = load_prices(wb, "Laurus_labs", "stock_price")
     nifty_df = load_prices(wb, "nifty_50", "nifty_price")
     combined = merge_stock_index(stock_df, nifty_df)
-    print(combined.head())
+   
 
 
 
