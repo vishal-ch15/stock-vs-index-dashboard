@@ -1,6 +1,6 @@
 import pandas as pd 
 import matplotlib.pyplot as plt
-from cleaning import load_prices,merge_stock_index,File_path
+from cleaning import load_prices,merge_stock_index
 from metrics import calc_rolling_beta,calc_rolling_vol,calc_beta,calc_dd_series
 from metrics import get_returns
 from scipy.stats import linregress
@@ -126,6 +126,7 @@ def plot_risk_n_return(table):
      return fig
 
 if __name__ == "__main__":
+    File_path = r"D:\Vishal\Quant Practice\Python\Projects\Stats_Analysis\Data\raw_data.xlsx"
     wb = pd.ExcelFile(File_path)
     stock_df = load_prices(wb,"Laurus_labs","stock_price")
     nifty_df = load_prices(wb,"nifty_50","nifty_price")
