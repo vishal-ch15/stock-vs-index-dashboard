@@ -1,5 +1,5 @@
 import pandas as pd
-from cleaning import load_prices,merge_stock_index,File_path
+from cleaning import load_prices,merge_stock_index
 from scipy.stats import linregress
 
 def get_returns(prices):
@@ -194,7 +194,9 @@ def compare_all_stks_met(returns,stocks,rf=0.07,periods = 252):
 
 
 if __name__ == "__main__" :
+    File_path = r"D:\Vishal\Quant Practice\Python\Projects\Stats_Analysis\Data\raw_data.xlsx"
     wb = pd.ExcelFile(File_path)
+    
     stock_df = load_prices(wb,"Laurus_labs","stock_price")
     nifty_df = load_prices(wb,"nifty_50","nifty_price")
     combined = merge_stock_index(stock_df,nifty_df)
