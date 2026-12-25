@@ -1,12 +1,5 @@
 import pandas as pd
-File_path = r"D:\Vishal\Quant Practice\Python\Projects\Stats_Analysis\Data\raw_data.xlsx"
-wb = pd.ExcelFile(File_path)
 
-
-
-
-df = pd.read_excel (wb, sheet_name= "Laurus_labs")
-n50 = pd.read_excel (wb, sheet_name= "nifty_50")
 
 
 """print (df.head()) # Prints first 5 rows
@@ -199,6 +192,10 @@ def load_many(wb, stock_sheets, index_sheet):
 
 
 if __name__ == "__main__":
+    File_path = r"D:\Vishal\Quant Practice\Python\Projects\Stats_Analysis\Data\raw_data.xlsx"
+    wb = pd.ExcelFile(File_path)
+    df = pd.read_excel (wb, sheet_name= "Laurus_labs")
+    n50 = pd.read_excel (wb, sheet_name= "nifty_50")
     wb = pd.ExcelFile(File_path)
     stock_df = load_prices(wb, "Laurus_labs", "stock_price")
     nifty_df = load_prices(wb, "nifty_50", "nifty_price")
